@@ -234,7 +234,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n1",
     category: "nails",
     name: "Neon Rainbow",
-    price: 700,
+    price: 899,
     bg: "lilac",
     description:
       "Bright rainbow and tie-dye press-on nails in neon green, yellow, pink, purple and blue. Fun, bold and made for summer. Set of 24 press-on nails in a range of sizes.",
@@ -244,7 +244,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n2",
     category: "nails",
     name: "Unicorn Holly",
-    price: 700,
+    price: 899,
     bg: "petal",
     description:
       "Soft peach press-on nails with white stars, holly berries and a unicorn on hot pink accent nails. Cute for festive days and parties. Set of 24 press-on nails in a range of sizes.",
@@ -254,7 +254,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n3",
     category: "nails",
     name: "Magical Dreams",
-    price: 700,
+    price: 899,
     bg: "lilac",
     description:
       "Playful press-on nails with rainbow stripes, a purple unicorn, heart-horn designs and magical dreams lettering on pink and white. Set of 24 press-on nails in a range of sizes.",
@@ -264,7 +264,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n4",
     category: "nails",
     name: "Polka Pop",
-    price: 700,
+    price: 899,
     bg: "petal",
     description:
       "Pink press-on nails covered in bright blue, yellow, white and green polka dots. Cheerful and easy to wear every day. Set of 24 press-on nails in a range of sizes.",
@@ -274,7 +274,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n5",
     category: "nails",
     name: "Flamingo Tropics",
-    price: 700,
+    price: 899,
     bg: "sage",
     description:
       "Tropical press-on nails with flamingos, pineapples, palm leaves and yellow heart-dot accents on bubblegum pink. Set of 24 press-on nails in a range of sizes.",
@@ -284,7 +284,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n6",
     category: "nails",
     name: "Pink Bow Party",
-    price: 700,
+    price: 899,
     bg: "petal",
     description:
       "Hot pink press-on nails with outlined bows, cupcakes and scalloped white tips with tiny stars. Sweet and girly. Set of 24 press-on nails in a range of sizes.",
@@ -294,7 +294,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n7",
     category: "nails",
     name: "Daisy Garden",
-    price: 700,
+    price: 899,
     bg: "sage",
     description:
       "White press-on nails covered in pink, yellow, mint and lilac daisies. Fresh and pretty for spring. Set of 24 press-on nails in a range of sizes.",
@@ -304,7 +304,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n8",
     category: "nails",
     name: "Burgundy Bows",
-    price: 700,
+    price: 899,
     bg: "petal",
     description:
       "Glossy white press-on nails with burgundy polka dots and a little bow on every nail. Elegant for weddings and special days. Set of 24 press-on nails in a range of sizes.",
@@ -314,7 +314,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n9",
     category: "nails",
     name: "Unicorn Sprinkles",
-    price: 700,
+    price: 899,
     bg: "lilac",
     description:
       "Pink press-on nails with unicorn faces, rainbow swirls, candy stripes and star sprinkles. A happy mix for little ones. Set of 24 press-on nails in a range of sizes.",
@@ -324,7 +324,7 @@ const ALL_PRODUCTS: Product[] = [
     id: "n10",
     category: "nails",
     name: "Penguin Pals",
-    price: 700,
+    price: 899,
     bg: "sage",
     description:
       "Cute penguins, hearts, chevrons and fish on pink, aqua and white press-on nails. Playful and wintery. Set of 24 press-on nails in a range of sizes.",
