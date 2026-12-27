@@ -4,7 +4,7 @@ import { ADMIN_COOKIE, adminToken, passwordMatches } from "@/lib/admin-auth";
 export async function POST(req: Request) {
   const token = adminToken();
   if (!token) {
-    return NextResponse.json({ error: "Admin is disabled. Set ADMIN_PASSWORD first." }, { status: 503 });
+    return NextResponse.json({ error: "Admin is disabled. Set ADMIN_PASSWORD and ADMIN_SECRET first." }, { status: 503 });
   }
   const { password } = (await req.json().catch(() => ({}))) as { password?: string };
   if (!password || !passwordMatches(password)) {
