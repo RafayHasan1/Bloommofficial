@@ -42,7 +42,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "petal",
     description:
-      "A flowy kaftan in soft pink with a scattered navy polka print. It has a relaxed V-neckline, wide flowing sleeves, and a gathered drawstring waist finished with lilac tassels. One universal size fits comfortably, and the drawstring lets you adjust the waist to your shape.",
+      "A flowy kaftan in soft pink with a scattered navy polka print. It has a relaxed V-neckline, wide flowing sleeves, and a gathered drawstring waist finished with lilac tassels. One size fits all, and the drawstring lets you adjust the waist to your shape.",
     images: ["/products/polka-cover.jpg", "/products/polka-angle.jpg", "/products/polka-front.jpg", "/products/polka-back.jpg"],
   },
   {
@@ -53,7 +53,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "petal",
     description:
-      "A statement kaftan in a patchwork-style floral print with deep pink, red and soft blue panels. It has a relaxed V-neckline, wide flowing sleeves, and a drawstring waist with tassels. One universal size fits comfortably, and the drawstring lets you adjust the waist to your shape.",
+      "A statement kaftan in a patchwork-style floral print with deep pink, red and soft blue panels. It has a relaxed V-neckline, wide flowing sleeves, and a drawstring waist with tassels. One size fits all, and the drawstring lets you adjust the waist to your shape.",
     images: ["/products/floral-cover.jpg", "/products/floral-back.jpg", "/products/floral-side.jpg", "/products/floral-charms.jpg"],
   },
   {
@@ -64,7 +64,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "petal",
     description:
-      "A relaxed kaftan in a bold black-and-blush zebra stripe, made in lightweight malai lawn. It has a classic V-neckline and wide flowy sleeves. The fabric is soft and breathable, so it is comfortable in every season. One universal size fits easily.",
+      "A breezy kaftan in a bold black-and-blush zebra print, crafted from soft, lightweight Malai lawn. Featuring a classic V-neckline, flowy wide sleeves, an adjustable waist belt, and chic black tassel detailing. Soft, breathable, and perfect for year-round comfort.\n\nSize: One size fits all.\n\nEffortlessly stylish and endlessly comfortable — your next wardrobe favourite awaits!",
     images: ["/products/zebra-cover.jpg", "/products/zebra-mannequin.jpg", "/products/zebra-full.jpg", "/products/zebra-tassels.jpg"],
   },
   {
@@ -77,7 +77,7 @@ const ALL_PRODUCTS: Product[] = [
     free: "Free matching scrunchie",
     bg: "lilac",
     description:
-      "A kaftan in a bold cobalt blue and ivory tile-inspired paisley print, with a drawstring waist finished with matching blue tassels. Relaxed and flowy, with one universal size. Comes with a matching scrunchie made from the same fabric, free with your order.",
+      "A kaftan in a bold cobalt blue and ivory tile-inspired paisley print, with a drawstring waist finished with matching blue tassels. Relaxed and flowy. One size fits all. Comes with a matching scrunchie made from the same fabric, free with your order.",
     images: ["/products/santorini-mannequin.jpg", "/products/santorini-flat.jpg", "/products/santorini-cover.jpg", "/products/santorini-scrunchie.jpg"],
   },
   {
@@ -88,7 +88,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "petal",
     description:
-      "A bold kaftan in deep black with large fuchsia and soft pink rose shapes and scattered leaves. The drawstring waist is finished with lace charms, and the Bloom label sits at the neckline. Relaxed and flowy, with one universal size.",
+      "A bold kaftan in deep black with large fuchsia and soft pink rose shapes and scattered leaves. The drawstring waist is finished with lace charms, and the Bloom label sits at the neckline. Relaxed and flowy. One size fits all.",
     images: ["/products/fuchsia-model.jpg", "/products/fuchsia-model2.jpg", "/products/fuchsia-hanger.jpg", "/products/fuchsia-cover.jpg", "/products/fuchsia-charms.jpg"],
   },
   {
@@ -99,7 +99,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "sage",
     description:
-      "A bold kaftan in a golden leopard print with black spots on a warm, creamy base. The drawstring waist is finished with black lace charms. Relaxed and flowy, with one universal size.",
+      "A bold kaftan in a golden leopard print with black spots on a warm, creamy base. The drawstring waist is finished with black lace charms. Relaxed and flowy. One size fits all.",
     images: ["/products/leopard-cover.jpg", "/products/leopard-charm.jpg"],
   },
   {
@@ -110,7 +110,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "petal",
     description:
-      "A light and airy kaftan in an intricate coral-red botanical paisley print on a soft white base. It has a V-neckline, flowing sleeves, and a drawstring waist finished with red tassels. Relaxed and flowy, with one universal size.",
+      "A light and airy kaftan in an intricate coral-red botanical paisley print on a soft white base. It has a V-neckline, flowing sleeves, and a drawstring waist finished with red tassels. Relaxed and flowy. One size fits all.",
     images: ["/products/paisley-model.jpg", "/products/paisley-promo.jpg", "/products/paisley-hanger.jpg", "/products/paisley-fabric.jpg"],
   },
   {
@@ -121,7 +121,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "lilac",
     description:
-      "A cheerful kaftan in vivid red with large white hibiscus flowers all over. The drawstring waist is finished with red crochet-lace flower charms. Relaxed and flowy, with one universal size.",
+      "A cheerful kaftan in vivid red with large white hibiscus flowers all over. The drawstring waist is finished with red crochet-lace flower charms. Relaxed and flowy. One size fits all.",
     images: ["/products/hibiscus-model.jpg", "/products/hibiscus-hanger.jpg", "/products/hibiscus-charms.jpg"],
   },
   {
@@ -132,7 +132,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "sage",
     description:
-      "A statement kaftan in rich poppy red with cream folk-style flowers and leaves. It has a V-neckline, wide flowing sleeves, and a drawstring waist finished with little flower charms and tassels. Relaxed and flowy, with one universal size.",
+      "A statement kaftan in rich poppy red with cream folk-style flowers and leaves. It has a V-neckline, wide flowing sleeves, and a drawstring waist finished with little flower charms and tassels. Relaxed and flowy. One size fits all.",
     images: ["/products/folk-cover.jpg", "/products/folk-front.jpg"],
   },
   {
@@ -143,7 +143,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "petal",
     description:
-      "A flowy kaftan in rich cocoa brown with large cream polka dots. It has a V-neckline, wide flowing sleeves, and a drawstring waist finished with soft pink lace tassels. Relaxed and flowy, with one universal size.",
+      "A flowy kaftan in rich cocoa brown with large cream polka dots. It has a V-neckline, wide flowing sleeves, and a drawstring waist finished with soft pink lace tassels. Relaxed and flowy. One size fits all.",
     images: ["/products/cocoa-cover.jpg", "/products/cocoa-closeup.jpg"],
   },
   {
@@ -154,7 +154,7 @@ const ALL_PRODUCTS: Product[] = [
     universal: true,
     bg: "sage",
     description:
-      "A soft kaftan in sage green with a small cream daisy print. It has a V-neckline, wide flowing sleeves, and a gathered drawstring waist with braided cords and matching tassels. Relaxed and flowy, with one universal size.",
+      "A soft kaftan in sage green with a small cream daisy print. It has a V-neckline, wide flowing sleeves, and a gathered drawstring waist with braided cords and matching tassels. Relaxed and flowy. One size fits all.",
     images: ["/products/sage-cover.jpg"],
   },
   // ---- Mehendi stickers: gold henna-style temporary tattoo sheets. Prices are placeholders, set your own. ----

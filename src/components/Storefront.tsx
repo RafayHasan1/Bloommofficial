@@ -106,7 +106,7 @@ const HELP = {
   size: {
     title: "Size guide",
     points: [
-      "Our kaftans come in one universal size that fits comfortably.",
+      "Our kaftans come in one size that fits all.",
       "Most kaftans have a drawstring waist, so you can adjust the fit to your shape.",
       "Not sure? Message us on WhatsApp and we will help.",
     ],

@@ -65,7 +65,7 @@ export function ProductModal({ productId, onClose, onAdded }: Props) {
               {p.free}
             </span>
           )}
-          <p>{p.description}</p>
+          <p style={{ whiteSpace: "pre-line" }}>{p.description}</p>
 
           {p.category === "kaftan" && (
             <div className="care">
@@ -78,7 +78,7 @@ export function ProductModal({ productId, onClose, onAdded }: Props) {
             </div>
           )}
 
-          {p.universal && <div className="opt">Size: Universal (one size fits all)</div>}
+          {p.universal && <div className="opt">Size: One size fits all</div>}
 
           {p.colors && (
             <>

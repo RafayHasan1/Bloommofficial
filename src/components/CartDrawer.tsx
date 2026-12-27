@@ -11,7 +11,7 @@ export function variantText(l: CartLine): string {
   const parts: string[] = [];
   if (l.color) parts.push(l.color);
   if (l.size) parts.push(l.size);
-  if (p?.universal) parts.push("Universal size");
+  if (p?.universal) parts.push("One size fits all");
   if (p?.free) parts.push(p.free);
   return parts.join(" · ");
 }
