@@ -109,7 +109,7 @@ export function Checkout({ onClose }: { onClose: () => void }) {
                 <path d="M5 12l5 5 9-10" />
               </svg>
             </div>
-            <h2>Thank you, {done.name}</h2>
+            <h2>Thank you {done.name}</h2>
             <p>Your order has been placed.</p>
             <p>{done.payment.message}</p>
             <div className="kv">
