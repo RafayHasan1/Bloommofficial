@@ -237,7 +237,6 @@ footer.site{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 30px
 .shot{aspect-ratio:9/16;max-height:420px;border:2px dashed var(--line,#eadfe3);border-radius:14px;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:12px}
 .pic-note{margin:10px 0 0;font-size:12.5px;font-style:italic;color:var(--muted);text-align:center}
 .care{margin:14px 0;padding:14px 16px;border:1px solid var(--line,#eadfe3);border-radius:12px;font-size:14px;color:var(--muted)}
-.care-thanks{margin:0 0 10px;font-style:italic}
 .care h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .care ul{margin:0;padding-left:18px}
 .care li{margin:3px 0}

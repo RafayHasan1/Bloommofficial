@@ -69,9 +69,6 @@ export function ProductModal({ productId, onClose, onAdded }: Props) {
 
           {p.category === "kaftan" && (
             <div className="care">
-              <p className="care-thanks">
-                Thank you. We appreciate your support. We hope this piece brings you comfort and confidence.
-              </p>
               <h4>Care instructions</h4>
               <ul>
                 <li>Line dry. Do not use a dryer as it will likely shrink the garment.</li>
