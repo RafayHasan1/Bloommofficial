@@ -1,0 +1,91 @@
+HOW TO CHANGE A NAME OR PRICE (BLOOM SHOP)
+==========================================
+
+All product names, prices and descriptions live in ONE file:
+
+    src/lib/products.ts
+
+You can open it with Notepad, but VS Code (free, code.visualstudio.com) is easier because it colours the text.
+
+
+1) CHANGE A NAME
+----------------
+Find the product, for example:
+
+    {
+      id: "k1",
+      category: "kaftan",
+      name: "Pink Polka Charm",
+      price: 2999,
+
+Change only the words between the quotes:
+
+      name: "Pink Polka Charm",   ->   name: "Rose Polka",
+
+Keep the quotation marks " " and the comma at the end.
+If your name has an apostrophe, type it like this: ’ (curly), not the straight one.
+
+
+2) CHANGE A PRICE
+-----------------
+Change the number only. No "Rs", no comma inside the number:
+
+      price: 2999,   ->   price: 3499,
+
+The shop always uses the price from this file, so customers cannot change it.
+
+
+3) SHOW A SALE PRICE (old price crossed out)
+--------------------------------------------
+Add a line called "was" right under the price:
+
+      price: 2499,
+      was: 2999,
+
+Delete the "was" line to end the sale.
+
+
+4) HIDE A PRODUCT (sold out)
+----------------------------
+Add this line inside that product:
+
+      hidden: true,
+
+Delete the line (or write false) to show it again. A hidden product cannot be ordered.
+
+
+5) CHANGE A DESCRIPTION
+-----------------------
+Edit the words between the quotes after  description:
+
+
+6) ADD A NEW PRODUCT
+--------------------
+a. Put its photos into the folder  public/products  (portrait photos, about 800 x 1200).
+b. Copy a whole product from { to }, including the comma after }.
+c. Paste it just below the last kaftan.
+d. Give it a NEW id (for example "k13"), a name, a price, a description,
+   and list the photo names in "images". The first photo is the cover.
+
+
+7) OTHER SETTINGS (src/lib/config.ts)
+-------------------------------------
+- FREE_SHIPPING_THRESHOLD = 6000   (free delivery above this amount)
+- SHIPPING_FEE = 250               (delivery fee below it)
+- SHOW_SAMPLE_PRODUCTS = false     (keep false: hides the 4 illustrated sample scrunchies)
+
+
+8) PUT YOUR CHANGE ON THE LIVE SITE
+-----------------------------------
+a. Save the file.
+b. Open GitHub Desktop. Your change shows on the left.
+c. Type a short note at the bottom left (for example "Changed prices"), click "Commit to main".
+d. Click "Push origin" at the top.
+e. Netlify rebuilds the site by itself. After 1 to 3 minutes the change is live.
+
+
+9) IF THE SITE BREAKS AFTER AN EDIT
+-----------------------------------
+Almost always a missing quote or comma. In GitHub Desktop, right-click the changed file and choose
+"Discard changes" to go back to the last working version, then try again.
+To test before going live, run  npm run dev  and open http://localhost:3000
