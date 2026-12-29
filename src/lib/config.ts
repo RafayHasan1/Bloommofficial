@@ -38,6 +38,17 @@ export const PAYMENT_METHODS: Record<
   card: { name: "Debit / Credit card", sub: "Visa, Mastercard, UnionPay and PayPak", logo: "CARD", color: "#6B3FA0" },
 };
 
+// Payment methods customers can choose. JazzCash ("jazz"), Easypaisa ("easy") and cards ("card")
+// are switched off because no provider is connected yet (see payments.ts), so nobody could pay.
+// Once one is connected, add it here, for example: ["cod", "jazz", "bank"].
+// The checkout, footer logos and help text all follow this list.
+export const ACTIVE_PAYMENTS: PaymentMethod[] = ["cod", "bank"];
+
+// Real customer review screenshots. Put the images in /public/reviews and list them here, for example:
+//   { src: "/reviews/review-1.jpg", alt: "WhatsApp message from a customer about her kaftan" },
+// The Reviews section and its menu link stay hidden while this list is empty.
+export const REVIEWS: { src: string; alt: string }[] = [];
+
 export const BANK = {
   name: process.env.NEXT_PUBLIC_BANK_NAME || "Meezan Bank",
   title: process.env.NEXT_PUBLIC_BANK_TITLE || "Bloom",

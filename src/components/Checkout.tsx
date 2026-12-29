@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { BANK, CITIES, PAYMENT_METHODS, type PaymentMethod } from "@/lib/config";
+import { cloneElement, useEffect, useId, useRef, useState } from "react";
+import { ACTIVE_PAYMENTS, BANK, CITIES, PAYMENT_METHODS, type PaymentMethod } from "@/lib/config";
 import { getProduct } from "@/lib/products";
 import { isEmail, isValidPkMobile, rs } from "@/lib/format";
 import { useCart } from "./CartProvider";
@@ -19,24 +19,52 @@ type Done = {
 
 type Errors = Partial<Record<"name" | "phone" | "email" | "address" | "city" | "walletNumber", string>>;
 
-function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: React.ReactNode }) {
+function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: React.ReactElement<React.AriaAttributes> }) {
+  const errId = useId();
   return (
     <label className={`fld${error ? " bad" : ""}`}>
       {label} {hint && <span className="h">({hint})</span>}
-      {children}
-      <span className="err">{error}</span>
+      {cloneElement(children, { "aria-invalid": !!error, "aria-describedby": error ? errId : undefined })}
+      <span className="err" id={errId}>{error}</span>
     </label>
   );
 }
 
-export function Checkout({ onClose }: { onClose: () => void }) {
+export const EMPTY_DETAILS = { name: "", phone: "", email: "", address: "", city: "", postalCode: "", note: "", walletNumber: "" };
+export type Details = typeof EMPTY_DETAILS;
+
+type Props = {
+  onClose: () => void;
+  // Kept by the page, so closing checkout does not lose what was typed.
+  details: Details;
+  setDetails: React.Dispatch<React.SetStateAction<Details>>;
+};
+
+export function Checkout({ onClose, details: f, setDetails: setF }: Props) {
   const { lines, totals, clear } = useCart();
-  const [pay, setPay] = useState<PaymentMethod>("cod");
-  const [f, setF] = useState({ name: "", phone: "", email: "", address: "", city: "", postalCode: "", note: "", walletNumber: "" });
+  const [pay, setPay] = useState<PaymentMethod>(ACTIVE_PAYMENTS[0]);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const [serverError, setServerError] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const badCount = Object.keys(errors).filter((k) => k in f).length;
+
+  // Take the customer to the first field that needs fixing.
+  useEffect(() => {
+    const bad = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!bad) return;
+    bad.focus({ preventScroll: true });
+    bad.scrollIntoView({ block: "center" });
+  }, [errors]);
+
+  // The confirmation replaces a long form, so start it from the top.
+  useEffect(() => {
+    if (!done) return;
+    rootRef.current?.scrollTo(0, 0);
+    rootRef.current?.focus({ preventScroll: true });
+  }, [done]);
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setF((prev) => ({ ...prev, [k]: e.target.value }));
@@ -76,10 +104,11 @@ export function Checkout({ onClose }: { onClose: () => void }) {
       const data = await res.json();
       if (!res.ok) {
         if (data.errors) setErrors(data.errors);
-        setServerError(data.error || "Something went wrong. Please try again.");
+        setServerError(data.errors?.items || data.errors?.paymentMethod || data.error || "Something went wrong. Please try again.");
         return;
       }
       clear();
+      setF(EMPTY_DETAILS);
       setDone({ ...data, name: f.name.trim().split(" ")[0] });
       if (data.payment?.redirectUrl) window.location.href = data.payment.redirectUrl;
     } catch {
@@ -90,13 +119,10 @@ export function Checkout({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="checkout on" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div className="checkout on" role="dialog" aria-modal="true" aria-label="Checkout" ref={rootRef} tabIndex={-1} data-overlay>
       <div className="wrap">
         <div className="co-top">
-          <a className="logo" href="#top" onClick={onClose}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logoimg" src="/logo.png" alt="Bloom" />
-          </a>
+          <span className="wordmark">Bloom</span>
           <button className="chip" onClick={onClose}>
             Back to shop
           </button>
@@ -127,9 +153,9 @@ export function Checkout({ onClose }: { onClose: () => void }) {
           </div>
         ) : (
           <div className="co-grid">
-            <form onSubmit={submit} noValidate>
+            <form ref={formRef} onSubmit={submit} noValidate>
               <div className="panel">
-                <h3>Delivery details</h3>
+                <h2>Delivery details</h2>
                 <div className="f2">
                   <Field label="Full name" error={errors.name}>
                     <input value={f.name} onChange={set("name")} autoComplete="name" placeholder="e.g. Ayesha Khan" />
@@ -163,8 +189,8 @@ export function Checkout({ onClose }: { onClose: () => void }) {
               </div>
 
               <div className="panel">
-                <h3>Payment method</h3>
-                {(Object.keys(PAYMENT_METHODS) as PaymentMethod[]).map((k) => {
+                <h2>Payment method</h2>
+                {ACTIVE_PAYMENTS.map((k) => {
                   const m = PAYMENT_METHODS[k];
                   return (
                     <div className={`pm${pay === k ? " sel" : ""}`} key={k}>
@@ -204,8 +230,13 @@ export function Checkout({ onClose }: { onClose: () => void }) {
                 })}
               </div>
 
-              {serverError && (
-                <p role="alert" style={{ color: "#D6336C", fontWeight: 500, marginBottom: 12 }}>
+              {badCount > 0 && (
+                <p role="alert" className="formerr">
+                  {badCount === 1 ? "Please fix the field marked above." : `Please fix the ${badCount} fields marked above.`}
+                </p>
+              )}
+              {serverError && badCount === 0 && (
+                <p role="alert" className="formerr">
                   {serverError}
                 </p>
               )}
@@ -219,7 +250,7 @@ export function Checkout({ onClose }: { onClose: () => void }) {
 
             <div>
               <div className="panel sum">
-                <h3>Order summary</h3>
+                <h2>Order summary</h2>
                 {lines.map((l) => {
                   const p = getProduct(l.productId)!;
                   return (
@@ -236,8 +267,9 @@ export function Checkout({ onClose }: { onClose: () => void }) {
                 <div style={{ marginTop: 14 }}>
                   <div className="line"><span>Subtotal</span><span>{rs(totals.subtotal)}</span></div>
                   <div className="line"><span>Delivery</span><span>{totals.shipping ? rs(totals.shipping) : "Free"}</span></div>
-                  <div className="line total" style={{ marginBottom: 6 }}><span>Total</span><span>{rs(totals.total)}</span></div>
+                  <div className="line total"><span>Total</span><span>{rs(totals.total)}</span></div>
                 </div>
+                <p className="offer">First order? A free scrunchie comes with it.</p>
                 <div className="secure">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="4" y="11" width="16" height="10" rx="2" />

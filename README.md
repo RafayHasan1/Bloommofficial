@@ -29,7 +29,10 @@ The order dashboard is at http://localhost:3000/admin (log in with `ADMIN_PASSWO
 | Products, prices, photos | `src/lib/products.ts` and `public/products/` |
 | Free delivery amount, delivery fee, cities, bank details, WhatsApp | `src/lib/config.ts` and `.env.local` |
 | Page design (colours, fonts, spacing) | `src/app/globals.css` |
-| Home page sections | `src/components/Storefront.tsx` |
+| Home page sections and the print picker | `src/components/Home.tsx` |
+| Header, menu, footer and help text | `src/components/Storefront.tsx` |
+| Product page | `src/components/ProductView.tsx` |
+| Which payment methods are switched on, review screenshots | `src/lib/config.ts` |
 | Checkout form | `src/components/Checkout.tsx` |
 | Order rules and price calculation (server) | `src/lib/orders.ts` |
 | Payment methods | `src/lib/payments.ts` |
@@ -91,4 +94,4 @@ Until then, the admin page lets you mark orders `paid` by hand after you confirm
 
 - The admin login is a single shared password. Use a long one. For a larger team, add proper accounts later.
 - The first-order free scrunchie is a message on the site. Nothing in the code checks "first order" yet.
-- Customer reviews, the hello@bloom.pk email and the Help links in the footer are placeholder text. Edit them in `src/components/Storefront.tsx`.
+- Customer reviews, the hello@bloom.pk email and the Help links in the footer are placeholder text. Edit the Help and contact text in `src/components/Storefront.tsx`, and add review screenshots in `src/lib/config.ts`.

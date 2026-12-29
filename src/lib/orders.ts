@@ -1,12 +1,10 @@
 // Server-side order validation. Prices ALWAYS come from the product catalogue here,
 // never from the browser, so a customer cannot change what they pay.
 import { randomBytes } from "crypto";
-import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, CITIES, type PaymentMethod } from "./config";
+import { ACTIVE_PAYMENTS, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, CITIES, type PaymentMethod } from "./config";
 import type { Order, OrderItem } from "./db";
 import { isEmail, isValidPkMobile, normalizePkMobile } from "./format";
 import { getProduct } from "./products";
-
-const METHODS: PaymentMethod[] = ["cod", "jazz", "easy", "bank", "card"];
 
 export type OrderInput = {
   customer?: {
@@ -53,7 +51,7 @@ export function buildOrder(input: OrderInput): ValidationResult {
   if (!(CITIES as readonly string[]).includes(city)) errors.city = "Please choose your city.";
 
   const method = input.paymentMethod as PaymentMethod;
-  if (!METHODS.includes(method)) errors.paymentMethod = "Please choose a payment method.";
+  if (!ACTIVE_PAYMENTS.includes(method)) errors.paymentMethod = "Please choose a payment method.";
 
   let walletNumber: string | undefined;
   if (method === "jazz" || method === "easy") {

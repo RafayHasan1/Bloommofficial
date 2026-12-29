@@ -4,6 +4,7 @@
 //   name: "Pink Polka Charm",   <- change the name between the quotes
 //   price: 2999,                <- change the price (numbers only: no Rs, no commas)
 //   was: 3500,                  <- OPTIONAL: add this line to show an old, crossed-out price
+//   measurements: "Length 54 in, chest 60 in",  <- OPTIONAL: real garment measurements
 //   hidden: true,               <- OPTIONAL: add this line to hide a product (e.g. sold out)
 //
 // Do not change "id". Keep every quote " and comma , in place.
@@ -24,6 +25,7 @@ export type Product = {
   tag?: string; // small label on the photo
   free?: string; // free gift note
   universal?: boolean; // one size fits all
+  measurements?: string; // real garment measurements, shown under the size
   description: string;
   images: string[]; // empty = an illustrated placeholder is drawn
   colors?: { name: string; hex: string }[];
@@ -328,7 +330,7 @@ const ALL_PRODUCTS: Product[] = [
     bg: "sage",
     description:
       "Cute penguins, hearts, chevrons and fish on pink, aqua and white press-on nails. Playful and wintery. Set of 24 press-on nails in a range of sizes.",
-    images: ["/products/nails-penguin-pals-1.jpg", "/products/nails-penguin-pals-2.jpg", "/products/nails-penguin-pals-3.jpg"],
+    images: ["/products/nails-penguin-pals-3.jpg", "/products/nails-penguin-pals-2.jpg", "/products/nails-penguin-pals-1.jpg"],
   },
   // ---- Sample scrunchies (illustrated placeholders). Replace with real products. ----
   {
