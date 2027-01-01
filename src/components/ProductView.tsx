@@ -7,6 +7,7 @@ import { rs } from "@/lib/format";
 import type { Nav } from "@/lib/view";
 import { useCart } from "./CartProvider";
 import { Icon } from "./Icons";
+import { Logo } from "./Logo";
 import { Price, ProductCard } from "./ProductCard";
 import { ProductImage } from "./ProductImage";
 
@@ -51,7 +52,7 @@ export function ProductView({ productId, nav, onClose, onCart }: Props) {
         <button className="textbtn" onClick={onClose}>
           <Icon name="back" size={20} /> <span>Back<span className="wide"> to shop</span></span>
         </button>
-        <span className="wordmark" aria-hidden="true">Bloom</span>
+        <Logo decorative />
         <button className="icon-btn" aria-label={`Open cart, ${totals.count} ${totals.count === 1 ? "item" : "items"}`} onClick={onCart}>
           <Icon name="bag" />
           {totals.count > 0 && <span className="badge">{totals.count}</span>}

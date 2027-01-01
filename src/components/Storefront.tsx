@@ -13,6 +13,7 @@ import { useCart } from "./CartProvider";
 import { Checkout, EMPTY_DETAILS, type Details } from "./Checkout";
 import { Home } from "./Home";
 import { Icon } from "./Icons";
+import { Logo } from "./Logo";
 import { Listing } from "./Listing";
 import { ProductView } from "./ProductView";
 import { SearchPanel } from "./SearchPanel";
@@ -252,7 +253,7 @@ export function Storefront() {
               <a aria-current={page === "all" ? "page" : undefined} {...nav.link("all")}>Shop all</a>
               <a {...nav.link("home", "story")}>Our story</a>
             </nav>
-            <a className="wordmark" aria-label="Bloom home" {...nav.link("home")}>Bloom</a>
+            <a className="logo-link" aria-label="Bloom home" {...nav.link("home")}><Logo decorative /></a>
             <div className="bar-actions">
               <a className="icon-btn wide" href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener noreferrer" aria-label="Bloom on Instagram"><Icon name="instagram" /></a>
               <button className="icon-btn" aria-label="Search" onClick={() => show({ productId: null, overlay: "search" })}><Icon name="search" /></button>
@@ -273,7 +274,7 @@ export function Storefront() {
         <footer className="site" id="contact">
           <div className="foot">
             <div>
-              <p className="wordmark">Bloom</p>
+              <Logo />
               <p>Where comfort meets style. Kaftans and scrunchies, designed in Pakistan.</p>
             </div>
             <div>
@@ -314,7 +315,7 @@ export function Storefront() {
       {overlay === "menu" && (
         <aside className="menu" role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1} data-overlay>
           <div className="drawer-head">
-            <span className="wordmark">Bloom</span>
+            <Logo />
             <button className="icon-btn" aria-label="Close menu" onClick={close}><Icon name="close" /></button>
           </div>
           <nav aria-label="Menu">

@@ -142,19 +142,6 @@ export function Home({ nav }: { nav: Nav }) {
 
       <Collection cat="kaftan" lead="k10" picks={["k12", "k11", "k4", "k9"]} nav={nav} />
 
-      <section className="fit" aria-labelledby="fit-h">
-        <div className="fit-text">
-          <h2 id="fit-h">One size fits all</h2>
-          <p>Most kaftans have a drawstring waist, so you can adjust the fit to your shape.</p>
-          <button className="btn btn-line" onClick={() => nav.help("size")}>Size guide</button>
-        </div>
-        <div className="fit-photos">
-          {([["front", "polka-front"], ["side", "polka-angle"], ["back", "polka-back"]] as const).map(([side, file]) => (
-            <div key={side}><Image src={`/products/${file}.jpg`} alt={`Pink Polka Charm kaftan from the ${side}`} fill sizes="(max-width: 860px) 34vw, 23vw" /></div>
-          ))}
-        </div>
-      </section>
-
       <Collection cat="nails" lead="n5" picks={["n1", "n8", "n7", "n4"]} flip nav={nav} />
 
       {set && (

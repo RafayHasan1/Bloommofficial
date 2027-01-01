@@ -6,6 +6,7 @@ import { getProduct } from "@/lib/products";
 import { isEmail, isValidPkMobile, rs } from "@/lib/format";
 import { useCart } from "./CartProvider";
 import { LineThumb, variantText } from "./CartDrawer";
+import { Logo } from "./Logo";
 
 type Done = {
   orderId: string;
@@ -122,7 +123,7 @@ export function Checkout({ onClose, details: f, setDetails: setF }: Props) {
     <div className="checkout on" role="dialog" aria-modal="true" aria-label="Checkout" ref={rootRef} tabIndex={-1} data-overlay>
       <div className="wrap">
         <div className="co-top">
-          <span className="wordmark">Bloom</span>
+          <Logo />
           <button className="chip" onClick={onClose}>
             Back to shop
           </button>
